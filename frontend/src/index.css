@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --color-paper: #f8f5ef;
+  --color-paper-dark: #f1ece2;
+  --color-ink: #0d1f1c;
+
+  --color-brand-50: #eef7f4;
+  --color-brand-100: #d6ece5;
+  --color-brand-200: #aed9cc;
+  --color-brand-300: #7cbea9;
+  --color-brand-400: #4a9d86;
+  --color-brand-500: #2b8069;
+  --color-brand-600: #1d6754;
+  --color-brand-700: #185245;
+  --color-brand-800: #143f37;
+  --color-brand-900: #0f2e29;
+  --color-brand-950: #081c19;
+
+  --color-sand-100: #f5e8cd;
+  --color-sand-200: #ecd09f;
+  --color-sand-300: #e0b46c;
+  --color-sand-400: #d59a45;
+  --color-sand-500: #c07f2c;
+  --color-sand-600: #a06422;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Subtle paper texture used behind hero sections */
+@utility bg-grain {
+  background-image: radial-gradient(rgba(13, 31, 28, 0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
